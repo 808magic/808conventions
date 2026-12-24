@@ -220,8 +220,20 @@ a.gcard:hover .portrait{ box-shadow: 0 0 0 6px var(--m8-paper), 0 0 0 8px var(--
 .arch--now .arch__disc .m8-data{ color: var(--m8-orange-ink); }
 .arch h3{ font-family: var(--m8-font-tc); font-weight: 900; font-size: 24px; margin-bottom: 4px; }
 .arch a{ font-weight: 800; }
-.gallery{ display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--m8-sp-1); margin-top: var(--m8-sp-2); }
-.gallery img{ aspect-ratio: 63 / 88; object-fit: cover; border-radius: var(--m8-radius); }
+.gallery{ display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--m8-sp-1); margin-top: var(--m8-sp-2); }
+.gshot{ display: block; border-radius: var(--m8-radius); overflow: hidden; background: var(--m8-midnight); }
+.gshot img{ display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .2s; }
+.gshot:hover img{ transform: scale(1.04); }
+.gshot:focus-visible{ outline: 3px solid var(--m8-orange); outline-offset: 2px; }
+@media (max-width: 560px){ .gallery{ grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce){ .gshot img{ transition: none; } }
+.lbox{ width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--m8-midnight); color: #fff; }
+.lbox[open]{ display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; }
+.lbox__img{ max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+.lbox__cap{ margin: 0; padding: 18px 72px; font-size: 14px; font-weight: 800; text-align: center; }
+.lbox__b{ position: absolute; width: 48px; height: 48px; border: 2px solid var(--m8-midnight); border-radius: 50%; background: var(--m8-orange); color: var(--m8-midnight); font-size: 22px; font-weight: 800; line-height: 1; cursor: pointer; }
+.lbox__b:focus-visible{ outline: 3px solid #fff; outline-offset: 2px; }
+.lbox__b--prev{ left: 12px; bottom: 8px; } .lbox__b--next{ right: 12px; bottom: 8px; } .lbox__b--close{ right: 12px; top: 12px; }
 
 /* ── FAQ ── */
 .faq{ display: grid; gap: var(--m8-sp-2); }

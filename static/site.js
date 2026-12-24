@@ -114,3 +114,35 @@ document.querySelectorAll('.vid__yt').forEach((a) => {
     f.focus();
   });
 });
+
+// 歷屆回顧的照片：點縮圖放大，左右鍵或按鈕換同一年的上一張／下一張（沒有 JS 時直接開大圖）
+const lbox = document.querySelector('.lbox');
+if (lbox && lbox.showModal) {
+  const img = lbox.querySelector('.lbox__img');
+  const cap = lbox.querySelector('.lbox__cap');
+  let set = [];
+  let at = 0;
+  const show = (i) => {
+    at = (i + set.length) % set.length;
+    const alt = set[at].querySelector('img').alt;
+    img.src = set[at].href;
+    img.alt = alt;
+    cap.textContent = alt;
+  };
+  document.querySelectorAll('.gshot').forEach((a) => a.addEventListener('click', (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    set = [...a.closest('.gallery').querySelectorAll('.gshot')];
+    show(set.indexOf(a));
+    lbox.showModal();
+  }));
+  lbox.querySelector('.lbox__b--prev').addEventListener('click', () => show(at - 1));
+  lbox.querySelector('.lbox__b--next').addEventListener('click', () => show(at + 1));
+  lbox.querySelector('.lbox__b--close').addEventListener('click', () => lbox.close());
+  lbox.addEventListener('click', (ev) => { if (ev.target === lbox) lbox.close(); });
+  lbox.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowLeft') show(at - 1);
+    if (ev.key === 'ArrowRight') show(at + 1);
+  });
+  lbox.addEventListener('close', () => { img.removeAttribute('src'); if (set[at]) set[at].focus(); });
+}
