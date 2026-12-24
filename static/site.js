@@ -129,13 +129,14 @@ if (lbox && lbox.showModal) {
     img.alt = alt;
     cap.textContent = alt;
   };
-  document.querySelectorAll('.gshot').forEach((a) => a.addEventListener('click', (ev) => {
-    if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+  document.addEventListener('click', (ev) => {
+    const a = ev.target.closest('.gshot');
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
     ev.preventDefault();
-    set = [...a.closest('.gallery').querySelectorAll('.gshot')];
+    set = [...a.closest('.gallery, .awards').querySelectorAll('.gshot')];
     show(set.indexOf(a));
     lbox.showModal();
-  }));
+  });
   lbox.querySelector('.lbox__b--prev').addEventListener('click', () => show(at - 1));
   lbox.querySelector('.lbox__b--next').addEventListener('click', () => show(at + 1));
   lbox.querySelector('.lbox__b--close').addEventListener('click', () => lbox.close());
@@ -145,4 +146,28 @@ if (lbox && lbox.showModal) {
     if (ev.key === 'ArrowRight') show(at + 1);
   });
   lbox.addEventListener('close', () => { img.removeAttribute('src'); if (set[at]) set[at].focus(); });
+}
+
+// 歷屆得獎者的簡單密碼：輸入正確才顯示名單，同一個瀏覽器會記住
+const awlock = document.querySelector('.awlock');
+if (awlock) {
+  const input = awlock.querySelector('input');
+  const err = awlock.querySelector('.awlock__err');
+  const hash = awlock.dataset.hash;
+  const open = () => {
+    document.querySelectorAll('[data-awards]').forEach((d) => {
+      d.innerHTML = new TextDecoder().decode(Uint8Array.from(atob(d.dataset.awards), (ch) => ch.charCodeAt(0)));
+      d.hidden = false;
+    });
+    awlock.hidden = true;
+  };
+  try { if (localStorage.getItem('m8-winners') === hash) open(); } catch (e) { /* 無痕模式：每次輸入 */ }
+  awlock.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('808|' + input.value.trim()));
+    const got = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    if (got !== hash) { err.hidden = false; input.select(); return; }
+    try { localStorage.setItem('m8-winners', hash); } catch (e) { /* 同上 */ }
+    open();
+  });
 }
