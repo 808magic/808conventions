@@ -236,6 +236,7 @@ a.gcard:hover .portrait{ box-shadow: 0 0 0 6px var(--m8-paper), 0 0 0 8px var(--
 .awards__pics{ grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .awards__rows{ grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .awards ul + ul{ margin-top: var(--m8-sp-2); }
+.awards__more{ margin-top: var(--m8-sp-3); font-family: var(--m8-font-tc); font-weight: 900; font-size: 16px; }
 .award b{ display: block; font-family: var(--m8-font-tc); font-weight: 900; font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
 .award .gshot{ margin-bottom: 8px; }
 .award__label{ display: block; font-size: 13px; font-weight: 800; color: var(--m8-orange-ink); }
